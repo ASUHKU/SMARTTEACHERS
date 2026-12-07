@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borang Maklumat WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: mesra, ringkas, seperti kaunter pertanyaan kedai yang kemas
+   IDEA: kad maklumat yang terus jadi mesej WhatsApp
+   PICTURE: borang itu sendiri, dengan pratonton mesej WhatsApp di bawahnya
+   COLOUR and TYPE: putih, dakwat #14161a, teal pekat #0b5d63, hijau WhatsApp untuk butang; Libre Caslon + Inter
+   LAYOUT: satu lajur tengah 520px; bertindan penuh pada telefon */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7eeee);--mute:light-dark(#5b6168,#9aa8aa);--rule:light-dark(#dfe3e6,#24323a);--teal:light-dark(#0b5d63,#4fb3b9);--tealInk:light-dark(#ffffff,#05201f);--soft:light-dark(#eef5f5,#13252a);--err:light-dark(#b42318,#ff8a80);--field:light-dark(#ffffff,#0f1b1e);--wa:#128c4b;--bubble:light-dark(#dcf8c6,#1f3b2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--teal);color:var(--tealInk);padding:clamp(28px,5vw,56px) max(5vw,16px) 96px}
+.top .in{max-width:520px;margin:0 auto}
+.biz{font-weight:600;font-size:14px;opacity:.85;margin:0 0 10px}
+.top h1{font-size:clamp(32px,6vw,44px)}
+.top p{margin:12px 0 0;opacity:.9;max-width:42ch}
+</style>
+<header class="top"><div class="in">
+  <p class="biz" id="bizName">SmartTeacher</p>
+  <h1>Borang maklumat</h1>
+  <p>Isi maklumat anda dan tekan butang di bawah. Maklumat akan dihantar terus kepada kami melalui WhatsApp.</p>
+</div></header>
+
+<style>
+main{padding:0 max(5vw,16px) 56px}
+.card{max-width:520px;margin:-64px auto 0;background:var(--field);border:1px solid var(--rule);border-radius:14px;box-shadow:0 20px 40px -24px rgba(11,93,99,.45);overflow:hidden}
+form{padding:24px}
+.f{margin-bottom:18px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label i{color:var(--err);font-style:normal}
+input{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:10px;padding:12px 14px;min-height:48px;transition:border-color .15s}
+input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.ph{display:flex;align-items:stretch}
+.ph em{font-style:normal;display:flex;align-items:center;padding:0 12px;border:1.5px solid var(--rule);border-right:0;border-radius:10px 0 0 10px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.ph input{border-radius:0 10px 10px 0}
+.bad input{border-color:var(--err)}
+.msg{display:none;font-size:13px;color:var(--err);margin-top:5px}
+.bad .msg{display:block}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;min-height:52px;border:1.5px solid var(--rule);border-radius:10px;cursor:pointer;font-weight:500;font-size:15px;margin:0;transition:border-color .15s,background .15s}
+.opt input{width:20px;height:20px;min-height:0;padding:0;margin:0;accent-color:var(--teal)}
+.opt b{color:var(--teal);white-space:nowrap;font-size:15px}
+.opt:has(input:checked){border-color:var(--teal);background:var(--soft)}
+.opt:has(input:focus-visible){box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 25%,transparent)}
+.bad .opt{border-color:var(--err)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding:10px 14px;border-top:1px dashed var(--rule)}
+.tot span{color:var(--mute);font-size:14px}
+.tot b{font-family:"Libre Caslon Text",Georgia,serif;font-size:26px;color:var(--teal);white-space:nowrap}
+.prev{margin:4px 0 18px;padding:14px;border-radius:12px;background:var(--soft)}
+.prev p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.bub{background:var(--bubble);border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin-left:auto;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;background:var(--wa);color:#fff;border-radius:10px;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer}
+.send:hover{filter:brightness(1.08)}
+.send:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.send[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.note{color:var(--mute);font-size:13px;margin:12px 0 0;text-align:center}
+.warn{max-width:520px;margin:16px auto 0;padding:12px 14px;border-radius:10px;background:light-dark(#fff4e5,#2a1f0e);color:light-dark(#7a4a00,#ffcf8a);font-size:14px;display:none}
+</style>
+<main>
+  <section class="card" aria-label="Borang maklumat">
+    <form id="frm" novalidate>
+      <div class="f" id="f-nama">
+        <label for="nama">Nama penuh <i>*</i></label>
+        <input id="nama" name="nama" autocomplete="name" placeholder="Contoh: Ahmad bin Ali">
+        <div class="msg">Sila masukkan nama anda.</div>
+      </div>
+      <div class="f" id="f-email">
+        <label for="email">Email <i>*</i></label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nama@email.com">
+        <div class="msg">Sila masukkan email yang sah.</div>
+      </div>
+      <div class="f" id="f-ws">
+        <label for="ws">No. WhatsApp <i>*</i></label>
+        <div class="ph"><em>+60</em><input id="ws" name="ws" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="12 345 6789"></div>
+        <div class="msg">Sila masukkan nombor WhatsApp yang sah (9–11 digit).</div>
+      </div>
+      <div class="f" id="f-svc">
+        <label id="svcL">Perkhidmatan yang anda berminat <i>*</i></label>
+        <div class="opts" role="group" aria-labelledby="svcL" id="svc"></div>
+        <div class="tot" id="tot" hidden><span>Jumlah</span><b id="totV">RM0</b></div>
+        <div class="msg">Sila pilih sekurang-kurangnya satu perkhidmatan.</div>
+      </div>
+      <div class="prev" aria-live="polite">
+        <p>Mesej yang akan dihantar:</p>
+        <div class="bub" id="bub"></div>
+      </div>
+      <a class="send" id="send" href="#" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Hantar melalui WhatsApp
+      </a>
+      <p class="note">WhatsApp akan terbuka dengan mesej ini. Tekan "Hantar" di WhatsApp untuk selesai.</p>
+    </form>
+  </section>
+  <p class="warn" id="warn">Untuk pemilik: nombor WhatsApp penerima belum dipasang, jadi butang hantar belum berfungsi.</p>
+</main>
+
+<script>
+{
+  // ====== TETAPAN PEMILIK — tukar di sini ======
+  const CONFIG = {
+    ownerWhatsApp: "60126748330",     // nombor penerima, format antarabangsa tanpa +
+    business: "SmartTeacher"
+  };
+  // =============================================
+
+  const $ = id => document.getElementById(id);
+  $('bizName').textContent = CONFIG.business;
+  const owner = CONFIG.ownerWhatsApp.replace(/\D/g,'');
+  if (!owner) $('warn').style.display = 'block';
+
+  const SERVICES = [
+    ['Semakan ID DELIMa', 15],
+    ['Semakan Rekod Kehadiran Murid, Tajuk PdP & Buku Latihan', 20],
+    ['Semakan Pemberatan Tugas Guru', 20],
+    ['Bantu saya bina web app yang memudahkan', 30]
+  ];
+  $('svc').innerHTML = SERVICES.map((s, i) =>
+    '<label class="opt"><input type="checkbox" value="' + i + '"><span>' + s[0] + '</span><b>RM' + s[1] + '</b></label>'
+  ).join('');
+  const picked = () => [...document.querySelectorAll('#svc input:checked')].map(c => SERVICES[+c.value]);
+
+  const send = $('send');
+  const digits = () => $('ws').value.replace(/\D/g,'').replace(/^(60|0)/,'');
+  const checks = {
+    nama: () => $('nama').value.trim().length >= 2,
+    email: () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()),
+    ws: () => /^1\d{8,9}$/.test(digits()),
+    svc: () => picked().length > 0
+  };
+  const touched = {};
+
+  const message = () => {
+    const p = picked();
+    const total = p.reduce((a, s) => a + s[1], 0);
+    return 'Salam SmartTeacher, berikut maklumat saya:\n\n' +
+      'Nama: ' + ($('nama').value.trim() || '…') + '\n' +
+      'Email: ' + ($('email').value.trim() || '…') + '\n' +
+      'No. WhatsApp: ' + (digits() ? '+60' + digits() : '…') + '\n\n' +
+      'Saya berminat dengan:\n' +
+      (p.length ? p.map(s => '• ' + s[0] + ' (RM' + s[1] + ')').join('\n') + '\n\nJumlah: RM' + total : '…');
+  };
+
+  function update(){
+    let ok = true;
+    for (const k in checks){
+      const good = checks[k]();
+      if (!good) ok = false;
+      $('f-' + k).classList.toggle('bad', !!touched[k] && !good);
+    }
+    const p = picked();
+    $('tot').hidden = !p.length;
+    $('totV').textContent = 'RM' + p.reduce((a, s) => a + s[1], 0);
+    const text = message();
+    $('bub').textContent = text;
+    if (ok && owner){
+      send.href = 'https://wa.me/' + owner + '?text=' + encodeURIComponent(text);
+      send.removeAttribute('aria-disabled');
+    } else {
+      send.href = '#';
+      send.setAttribute('aria-disabled', 'true');
+    }
+    return ok;
+  }
+
+  for (const k of ['nama', 'email', 'ws']){
+    $(k).addEventListener('input', update);
+    $(k).addEventListener('blur', () => { touched[k] = true; update(); });
+  }
+  $('svc').addEventListener('change', () => { touched.svc = true; update(); });
+  send.addEventListener('click', e => {
+    for (const k in checks) touched[k] = true;
+    if (!update() || !owner){
+      e.preventDefault();
+      const first = Object.keys(checks).find(k => !checks[k]());
+      if (first) (first === 'svc' ? document.querySelector('#svc input') : $(first)).focus();
+    }
+  });
+  $('frm').addEventListener('submit', e => { e.preventDefault(); send.click(); });
+  update();
+}
+</script>
+</body>
+</html>
